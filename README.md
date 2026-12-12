@@ -8,7 +8,7 @@ Bài tập Capstone JS (CyberSoft): website bán điện thoại và trang quả
 | --- | --- |
 | Source code | https://github.com/Hoifbao/G1_CAPSTONE_JS |
 | Website online | https://g1capstonejs.vercel.app/ |
-| Video demo YouTube | _(điền sau khi quay)_ |
+| Video demo YouTube |(https://youtu.be/aOoQBHzQFw4)|
 | Phân chia công việc | [TASKS.md](./TASKS.md) |
 
 ## Chức năng
