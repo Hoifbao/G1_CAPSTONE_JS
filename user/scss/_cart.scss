@@ -1,7 +1,6 @@
 @use "../../shared/scss/variables" as *;
 @use "../../shared/scss/mixins" as *;
 
-// Giỏ hàng dạng ngăn kéo bên phải (popover, không cần JS để đóng/mở)
 .cart {
   inset: 0 0 0 auto;
   width: min(560px, 100%);

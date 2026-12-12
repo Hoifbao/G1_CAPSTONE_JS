@@ -1,7 +1,6 @@
 @use "../../shared/scss/variables" as *;
 @use "../../shared/scss/mixins" as *;
 
-// Màn hình hẹp: bảng cuộn ngang trong khung, trang không bị tràn
 .table-wrap {
   overflow-x: auto;
   border-radius: $radius;
@@ -39,7 +38,6 @@
     @include flex(flex-start, center, 8px);
   }
 
-  // Dòng thông báo: đang tải, không có dữ liệu, lỗi
   .table__msg {
     padding: 32px 12px;
     text-align: center;

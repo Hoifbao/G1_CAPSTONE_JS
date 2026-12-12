@@ -1,4 +1,3 @@
-// Mixin dùng chung
 @mixin down($width) {
   @media (max-width: $width) {
     @content;

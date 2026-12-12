@@ -1,8 +1,6 @@
 @use "../../shared/scss/variables" as *;
 @use "../../shared/scss/mixins" as *;
 
-// Footer theo bố cục repo BASE: cột giới thiệu, 3 cột link, ô đăng ký nhận tin,
-// bên dưới là thanh bản quyền
 .footer {
   background: $white;
 
@@ -60,7 +58,6 @@
       margin-bottom: 12px;
     }
 
-    // Nút mở giỏ hàng trông giống các link bên cạnh
     li button {
       padding: 0;
       border: 0;
@@ -116,7 +113,6 @@
     }
   }
 
-  // Dòng báo kết quả đăng ký nhận tin
   &__newsletter &__msg {
     margin: 10px 0 0;
     font-size: 14px;
@@ -144,7 +140,6 @@
     }
   }
 
-  // Tablet: cột giới thiệu rộng một nửa, các cột link xuống hàng dưới
   @include down($bp-lg) {
     &__top {
       padding: 80px 0;
@@ -164,7 +159,6 @@
     }
   }
 
-  // Điện thoại: mỗi cột một hàng
   @include down($bp-md) {
     &__top {
       padding: 56px 0;

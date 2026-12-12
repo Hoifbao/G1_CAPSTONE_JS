@@ -1,7 +1,6 @@
 @use "../../shared/scss/variables" as *;
 @use "../../shared/scss/mixins" as *;
 
-// Form thêm / cập nhật sản phẩm (popover)
 .modal {
   margin: auto;
   width: min(640px, 100% - 24px);
@@ -24,7 +23,6 @@
     }
   }
 
-  // Lỗi khi gọi API thêm / cập nhật
   &__msg {
     grid-column: 1 / -1;
     font-size: 14px;

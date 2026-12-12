@@ -9,7 +9,6 @@
     color: $blue;
   }
 
-  // Điện thoại: menu ẩn, bấm nút 3 gạch thì xổ xuống dưới header
   @include down($bp-md) {
     display: none;
     position: absolute;

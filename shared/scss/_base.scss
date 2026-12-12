@@ -1,4 +1,3 @@
-// Reset và các thành phần dùng chung cho cả hai trang
 @use "variables" as *;
 @use "mixins" as *;
 
@@ -43,7 +42,6 @@ textarea {
   color: inherit;
 }
 
-// Thuộc tính hidden phải thắng các class có đặt display (vd: .btn)
 [hidden] {
   display: none !important;
 }

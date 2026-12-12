@@ -1,4 +1,3 @@
-// Gọi API sản phẩm bằng Axios (axios được nạp qua CDN trong file HTML).
 const BASE_URL = "https://6afc40cf892984c4494b367e.mockapi.io/api/Products";
 
 export default class ProductService {

@@ -1,7 +1,6 @@
 @use "../../shared/scss/variables" as *;
 @use "../../shared/scss/mixins" as *;
 
-// Trang mở đầu (index.html ở thư mục gốc): chọn vào trang bán hàng hoặc trang quản trị
 .landing {
   @include flex(center, center, 16px);
   flex-direction: column;

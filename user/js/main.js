@@ -5,10 +5,7 @@ import { escapeHTML, formatPrice } from "../../shared/js/utils/format.js";
 
 const productService = new ProductService();
 const cart = new Cart();
-let productList = []; // dùng lại cho lọc (YC 4) và giỏ hàng (YC 5)
-
-// Lưu ý: file này là ES module, hàm gắn vào onclick/onchange trong HTML
-// cần khai báo thêm: window.tenHam = tenHam;
+let productList = [];
 
 async function getProductList() {
   showProductMessage("Đang tải sản phẩm...");
@@ -20,7 +17,7 @@ async function getProductList() {
     );
     renderTypeOptions();
     renderProducts(productList);
-    filterByType(); // giữ đúng loại đang chọn trên dropdown
+    filterByType();
   } catch (error) {
     console.error(error);
     showProductMessage("Không tải được sản phẩm. Vui lòng tải lại trang.");
@@ -61,8 +58,6 @@ function renderProducts(list) {
     .join("");
 }
 
-// Dropdown có sẵn iPhone và Samsung theo đề bài. Nếu dữ liệu có thêm loại khác
-// (Xiaomi, OPPO...) thì bổ sung vào dropdown để khách lọc được.
 function renderTypeOptions() {
   const select = document.getElementById("typeFilter");
   const daCo = [...select.options].map((option) => option.value);
@@ -78,15 +73,15 @@ function renderTypeOptions() {
 }
 
 function filterByType() {
-  if (productList.length === 0) return; // chưa tải xong hoặc không có dữ liệu
+  if (productList.length === 0) return;
 
-  const type = document.getElementById("typeFilter").value; // "", "iphone", "samsung"
+  const type = document.getElementById("typeFilter").value;
   const result = type
     ? productList.filter((sp) => String(sp.type).trim().toLowerCase() === type)
     : productList;
   renderProducts(result);
 }
-window.filterByType = filterByType; // để onchange trong HTML gọi được
+window.filterByType = filterByType;
 
 function addToCart(id) {
   const sp = productList.find((p) => String(p.id) === String(id));
@@ -101,8 +96,6 @@ function updateCartCount() {
   document.getElementById("cartCount").textContent = cart.tinhTongSoLuong();
 }
 
-// YC 8, 10: mỗi sản phẩm trong giỏ là một <tr>, kèm tổng tiền
-// emptyMessage: dòng chữ hiện ra khi giỏ không còn sản phẩm nào
 function renderCart(emptyMessage = "Giỏ hàng đang trống.") {
   const rows = cart.mangGioHang.map(
     (item) => `
@@ -134,24 +127,21 @@ function renderCart(emptyMessage = "Giỏ hàng đang trống.") {
   document.getElementById("cartTotal").textContent = formatPrice(cart.tinhTongTien());
   document.getElementById("btnCheckout").disabled = cart.mangGioHang.length === 0;
   updateCartCount();
-  cart.luuLocalStorage(); // YC 11: giỏ hàng thay đổi là lưu lại
+  cart.luuLocalStorage();
 }
 
-// YC 9
 function updateQuantity(id, sl) {
   cart.capNhatSoLuong(id, sl);
   renderCart();
 }
 window.updateQuantity = updateQuantity;
 
-// YC 13
 function removeFromCart(id) {
   cart.xoaGH(id);
   renderCart();
 }
 window.removeFromCart = removeFromCart;
 
-// YC 12: thanh toán xong thì giỏ hàng về mảng rỗng
 function checkout() {
   if (cart.mangGioHang.length === 0) return;
 
@@ -160,24 +150,20 @@ function checkout() {
 }
 window.checkout = checkout;
 
-// Menu trên điện thoại: nút 3 gạch bật/tắt, bấm vào một link thì đóng lại
 function toggleMenu(open) {
   const isOpen = document.getElementById("nav").classList.toggle("nav--open", open);
   document.getElementById("navToggle").setAttribute("aria-expanded", isOpen);
 }
 window.toggleMenu = toggleMenu;
 
-// Link "Danh mục" ở footer: chọn loại trên dropdown rồi lọc.
-// Trang tự cuộn lên danh sách sản phẩm nhờ href="#products" của link.
 function selectType(type) {
   const select = document.getElementById("typeFilter");
   select.value = type;
-  if (select.value !== type) select.value = ""; // dữ liệu không có loại này thì hiện tất cả
+  if (select.value !== type) select.value = "";
   filterByType();
 }
 window.selectType = selectType;
 
-// Form nhận tin ở footer: chưa có API lưu email nên chỉ kiểm tra và báo lại cho khách
 function subscribe(event) {
   event.preventDefault();
 
@@ -191,7 +177,6 @@ function subscribe(event) {
 }
 window.subscribe = subscribe;
 
-// Nút lên đầu trang: cuộn xuống quá 300px thì hiện, bấm vào thì cuộn mượt về đầu trang
 function toggleBackTop() {
   document.getElementById("backTop").classList.toggle("back-top--show", window.scrollY > 300);
 }
@@ -203,8 +188,6 @@ function scrollToTop() {
 }
 window.scrollToTop = scrollToTop;
 
-// YC 11: tải giỏ hàng đã lưu TRƯỚC lần renderCart() đầu tiên,
-// nếu không giỏ rỗng sẽ ghi đè lên dữ liệu trong localStorage
 cart.layLocalStorage();
 renderCart();
 getProductList();

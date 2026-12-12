@@ -5,21 +5,15 @@ import { escapeHTML, formatPrice } from "../../shared/js/utils/format.js";
 
 const productService = new ProductService();
 const validation = new Validation();
-let productList = []; // dữ liệu gốc từ API, dùng lại cho tìm kiếm và sắp xếp
-let editingId = null; // id sản phẩm đang sửa; null nghĩa là đang thêm mới
-
-// Lưu ý: file này là ES module, hàm gắn vào onclick/onchange trong HTML
-// cần khai báo thêm: window.tenHam = tenHam;
+let productList = [];
+let editingId = null;
 
 const getEle = (id) => document.getElementById(id);
-
-// ---------- Hiển thị danh sách (YC 1) ----------
 
 function showTableMessage(message) {
   getEle("productTable").innerHTML = `<tr><td colspan="10" class="table__msg">${message}</td></tr>`;
 }
 
-// Thông báo kết quả thêm / xóa / cập nhật, tự ẩn sau 3 giây
 let messageTimer;
 function showPageMessage(message, isError = false) {
   const el = getEle("pageMsg");
@@ -43,7 +37,6 @@ async function getProductList() {
   }
 }
 
-// Mỗi sản phẩm là một <tr>
 function renderTable(list) {
   getEle("productTable").innerHTML = list
     .map(
@@ -73,26 +66,19 @@ function renderTable(list) {
     .join("");
 }
 
-// ---------- Tìm kiếm (YC 3) và sắp xếp (YC 4) ----------
-
-// Trả về các sản phẩm có tên chứa từ khóa, không phân biệt hoa thường
 function searchByName(list, keyword) {
   const tuKhoa = keyword.trim().toLowerCase();
   return list.filter((sp) => String(sp.name).toLowerCase().includes(tuKhoa));
 }
 
-// order: "asc" giá thấp đến cao, "desc" giá cao đến thấp, "" giữ nguyên thứ tự
 function sortByPrice(list, order) {
   if (!order) return list;
 
-  // sort() thay đổi luôn mảng gốc nên sắp xếp trên bản sao
   return [...list].sort((a, b) =>
     order === "asc" ? Number(a.price) - Number(b.price) : Number(b.price) - Number(a.price)
   );
 }
 
-// Gắn vào oninput của ô tìm kiếm và onchange của ô sắp xếp.
-// Lọc trước, sắp xếp sau nên hai chức năng dùng được cùng lúc.
 function updateTable() {
   if (productList.length === 0) {
     showTableMessage("Chưa có sản phẩm nào.");
@@ -112,15 +98,12 @@ function updateTable() {
 }
 window.updateTable = updateTable;
 
-// ---------- Form thêm / cập nhật ----------
-
 const ERROR_IDS = ["tbName", "tbPrice", "tbScreen", "tbType", "tbBackCamera", "tbFrontCamera", "tbImg", "tbDesc", "formMsg"];
 
 function clearErrors() {
   ERROR_IDS.forEach((id) => (getEle(id).textContent = ""));
 }
 
-// mode = "add" | "update": đổi tiêu đề và chỉ hiện nút tương ứng
 function setFormMode(mode) {
   const isAdd = mode === "add";
   getEle("modalTitle").textContent = isAdd ? "Thêm sản phẩm" : "Cập nhật sản phẩm";
@@ -128,14 +111,11 @@ function setFormMode(mode) {
   getEle("btnUpdate").hidden = isAdd;
 }
 
-// Khóa 2 nút trong lúc chờ API để không gửi trùng
 function setFormBusy(isBusy) {
   getEle("btnAdd").disabled = isBusy;
   getEle("btnUpdate").disabled = isBusy;
 }
 
-// Chọn đúng loại trên dropdown, không phân biệt hoa thường ("iphone" hay "Iphone").
-// Loại chưa có trong dropdown thì thêm vào để cập nhật không làm mất loại cũ.
 function setType(type) {
   const select = getEle("type");
   const tenLoai = String(type ?? "").trim();
@@ -145,7 +125,6 @@ function setType(type) {
   select.value = option ? option.value : tenLoai;
 }
 
-// Đọc dữ liệu trên form thành đối tượng Products
 function getFormData() {
   const value = (id) => getEle(id).value.trim();
   return new Products(
@@ -161,13 +140,11 @@ function getFormData() {
   );
 }
 
-// Dữ liệu gửi lên API: bỏ id (MockAPI tự tạo và quản lý), giá chuyển sang số
 function toPayload(sp) {
   const { id, ...data } = sp;
   return { ...data, price: Number(sp.price) };
 }
 
-// YC 2: kiểm tra từng ô, ô nào sai thì hiện thông báo ngay dưới ô đó
 function validateForm(sp) {
   let isValid = true;
 
@@ -187,7 +164,6 @@ function validateForm(sp) {
   return Boolean(isValid);
 }
 
-// Bấm "Thêm sản phẩm": đưa form về trạng thái trống (popover tự mở nhờ popovertarget)
 function openAddForm() {
   editingId = null;
   getEle("productForm").reset();
@@ -195,8 +171,6 @@ function openAddForm() {
   setFormMode("add");
 }
 window.openAddForm = openAddForm;
-
-// ---------- Thêm, sửa, xóa (YC 1) ----------
 
 async function addProduct() {
   const sp = getFormData();
@@ -217,7 +191,6 @@ async function addProduct() {
 }
 window.addProduct = addProduct;
 
-// Bấm nút sửa: lấy sản phẩm theo id từ API rồi đổ dữ liệu lên form
 async function editProduct(id) {
   try {
     const sp = await productService.getById(id);
