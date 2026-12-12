@@ -55,11 +55,3 @@ shared/                    Phần dùng chung cho cả hai trang
   js/utils/format.js       Hàm định dạng giá, lọc ký tự HTML
   scss/                    Biến, mixin, style nền
 ```
-
-## Chạy dự án
-
-1. Mở thư mục dự án bằng VS Code.
-2. Chạy Live Server rồi mở `http://127.0.0.1:5501/`.
-3. Khi sửa SCSS, bật Watch Sass (Live Sass Compiler) để compile ra `css/style.css`.
-
-File JS là ES module nên phải mở qua Live Server, mở trực tiếp file HTML sẽ không chạy.
