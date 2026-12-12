@@ -1,0 +1,58 @@
+@use "../../shared/scss/variables" as *;
+@use "../../shared/scss/mixins" as *;
+
+.nav {
+  @include flex(center, center, 36px);
+  font-weight: 500;
+
+  a:hover {
+    color: $blue;
+  }
+
+  // Điện thoại: menu ẩn, bấm nút 3 gạch thì xổ xuống dưới header
+  @include down($bp-md) {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 16px 12px;
+    background: $white;
+    box-shadow: 0 12px 24px rgba(9, 14, 52, 0.08);
+
+    &--open {
+      display: flex;
+    }
+
+    a {
+      width: 100%;
+      padding: 12px 0;
+      border-top: 1px solid $border;
+      text-align: center;
+    }
+  }
+}
+
+.nav-toggle {
+  display: none;
+
+  @include down($bp-md) {
+    display: flex;
+    margin-left: auto;
+  }
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: $red;
+  color: $white;
+  font-size: 12px;
+  line-height: 20px;
+}

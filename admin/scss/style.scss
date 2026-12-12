@@ -1,2 +1,4 @@
-@use "../../shared/scss/variables" as *;
-@use "../../shared/scss/mixins" as *;
+@use "../../shared/scss/base";
+@use "toolbar";
+@use "table";
+@use "modal";

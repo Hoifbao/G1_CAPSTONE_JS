@@ -1,0 +1,195 @@
+@use "../../shared/scss/variables" as *;
+@use "../../shared/scss/mixins" as *;
+
+// Footer theo bố cục repo BASE: cột giới thiệu, 3 cột link, ô đăng ký nhận tin,
+// bên dưới là thanh bản quyền
+.footer {
+  background: $white;
+
+  a,
+  button {
+    transition: color 0.3s;
+
+    &:hover {
+      color: $blue;
+    }
+  }
+
+  &__top {
+    @include flex(space-between, flex-start, 32px);
+    flex-wrap: wrap;
+    padding: 100px 0;
+  }
+
+  &__about {
+    width: 25%;
+
+    p {
+      margin: 20px 0 40px;
+      line-height: 26px;
+    }
+  }
+
+  &__social {
+    @include flex(flex-start, center, 20px);
+    list-style: none;
+
+    a {
+      font-size: 20px;
+      color: $icon-gray;
+    }
+  }
+
+  &__cols {
+    @include flex(space-between, flex-start, 24px);
+    width: 70%;
+  }
+
+  &__col {
+    h3 {
+      margin-bottom: 36px;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 12px;
+    }
+
+    // Nút mở giỏ hàng trông giống các link bên cạnh
+    li button {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+  }
+
+  &__badge {
+    margin-left: 10px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: $green;
+    color: $white;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &__newsletter {
+    width: 250px;
+
+    p {
+      margin-bottom: 16px;
+    }
+  }
+
+  &__form {
+    position: relative;
+
+    input {
+      width: 100%;
+      padding: 12px 52px 12px 24px;
+      border: 1px solid $border;
+      border-radius: 999px;
+      background: $white;
+      color: $dark;
+      box-shadow: 0 8px 70px rgba(0, 0, 0, 0.05);
+
+      &:focus {
+        outline: none;
+        border-color: $blue;
+      }
+    }
+
+    button {
+      position: absolute;
+      inset: 0 0 0 auto;
+      padding: 0 16px;
+      border: 0;
+      background: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  }
+
+  // Dòng báo kết quả đăng ký nhận tin
+  &__newsletter &__msg {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: $green;
+
+    &--error {
+      color: $red;
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__bottom {
+    @include flex(space-between, center, 20px);
+    flex-wrap: wrap;
+    padding: 30px 0;
+    border-top: 1px solid $border;
+
+    ul {
+      @include flex(flex-start, center, 32px);
+      flex-wrap: wrap;
+      list-style: none;
+    }
+  }
+
+  // Tablet: cột giới thiệu rộng một nửa, các cột link xuống hàng dưới
+  @include down($bp-lg) {
+    &__top {
+      padding: 80px 0;
+    }
+
+    &__about {
+      width: 50%;
+    }
+
+    &__cols {
+      width: 100%;
+    }
+
+    &__bottom {
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  // Điện thoại: mỗi cột một hàng
+  @include down($bp-md) {
+    &__top {
+      padding: 56px 0;
+    }
+
+    &__about {
+      width: 100%;
+    }
+
+    &__cols {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    &__col h3 {
+      margin-bottom: 20px;
+    }
+
+    &__newsletter {
+      width: 100%;
+    }
+
+    &__bottom ul {
+      justify-content: center;
+      gap: 12px 24px;
+    }
+  }
+}

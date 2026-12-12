@@ -1,0 +1,45 @@
+@use "../../shared/scss/variables" as *;
+@use "../../shared/scss/mixins" as *;
+
+// Nút lên đầu trang (theo repo BASE): ẩn lúc đầu, cuộn xuống thì JS thêm class --show
+.back-top {
+  @include flex;
+  position: fixed;
+  right: 24px;
+  bottom: 96px; // cao hơn thanh bản quyền của footer để không đè lên chữ
+  z-index: 9;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: $blue;
+  color: $white;
+  font-size: 18px;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s, box-shadow 0.3s;
+
+  &--show {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &:hover {
+    box-shadow: 0 10px 25px rgba($blue, 0.3);
+  }
+
+  // Tablet và điện thoại: chữ ở thanh bản quyền canh giữa nên nút xuống sát góc
+  @include down($bp-lg) {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+// Điện thoại nhỏ: dòng bản quyền dài gần hết chiều ngang nên chừa một khoảng
+// bên dưới cho nút, tránh nút đè lên chữ khi cuộn tới cuối trang
+@include down($bp-sm) {
+  .footer__bottom {
+    padding-bottom: 72px;
+  }
+}

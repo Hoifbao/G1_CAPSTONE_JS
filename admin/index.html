@@ -4,13 +4,133 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quản trị sản phẩm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <!-- Header -->
-    <!-- Thanh tìm kiếm, sắp xếp, nút thêm sản phẩm -->
-    <!-- Bảng danh sách sản phẩm -->
-    <!-- Form thêm / cập nhật sản phẩm -->
+    <header class="header">
+      <div class="container header__inner">
+        <a href="./index.html" class="logo">
+          <span class="logo__icon"><i class="fa-solid fa-mobile-screen"></i></span>
+          G1 Admin
+        </a>
+        <a href="../user/index.html" class="btn btn--line">Xem cửa hàng</a>
+      </div>
+    </header>
+
+    <main class="container page">
+      <h1>Quản lý sản phẩm</h1>
+      <div class="toolbar">
+        <input id="searchInput" class="control" type="search" placeholder="Tìm theo tên sản phẩm" aria-label="Tìm theo tên sản phẩm" oninput="updateTable()" />
+        <select id="sortSelect" class="control" aria-label="Sắp xếp theo giá" onchange="updateTable()">
+          <option value="">Sắp xếp theo giá</option>
+          <option value="asc">Giá thấp đến cao</option>
+          <option value="desc">Giá cao đến thấp</option>
+        </select>
+        <button type="button" class="btn btn--blue" popovertarget="productModal" onclick="openAddForm()">
+          <i class="fa-solid fa-plus"></i> Thêm sản phẩm
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Hình</th>
+              <th>Tên</th>
+              <th>Giá</th>
+              <th>Màn hình</th>
+              <th>Camera sau</th>
+              <th>Camera trước</th>
+              <th>Loại</th>
+              <th>Mô tả</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <!-- renderTable() trong js/main.js đổ dữ liệu từ API vào đây -->
+          <tbody id="productTable">
+            <tr>
+              <td colspan="10" class="table__msg">Đang tải sản phẩm...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <p class="toast" id="pageMsg" role="status"></p>
+
+    <div class="modal" id="productModal" popover>
+      <div class="popover-head">
+        <h2 id="modalTitle">Thêm sản phẩm</h2>
+        <button type="button" class="icon-btn" popovertarget="productModal" popovertargetaction="hide" aria-label="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form class="modal__form" id="productForm" novalidate>
+        <div class="field">
+          <label for="name">Tên sản phẩm</label>
+          <input id="name" class="control" type="text" />
+          <small class="field__error" id="tbName"></small>
+        </div>
+        <div class="field">
+          <label for="price">Giá</label>
+          <input id="price" class="control" type="number" />
+          <small class="field__error" id="tbPrice"></small>
+        </div>
+        <div class="field">
+          <label for="screen">Màn hình</label>
+          <input id="screen" class="control" type="text" />
+          <small class="field__error" id="tbScreen"></small>
+        </div>
+        <div class="field">
+          <label for="type">Loại</label>
+          <select id="type" class="control">
+            <option value="">Chọn loại</option>
+            <option value="Iphone">iPhone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Xiaomi">Xiaomi</option>
+            <option value="OPPO">OPPO</option>
+            <option value="Realme">Realme</option>
+          </select>
+          <small class="field__error" id="tbType"></small>
+        </div>
+        <div class="field">
+          <label for="backCamera">Camera sau</label>
+          <input id="backCamera" class="control" type="text" />
+          <small class="field__error" id="tbBackCamera"></small>
+        </div>
+        <div class="field">
+          <label for="frontCamera">Camera trước</label>
+          <input id="frontCamera" class="control" type="text" />
+          <small class="field__error" id="tbFrontCamera"></small>
+        </div>
+        <div class="field field--full">
+          <label for="img">Link hình ảnh</label>
+          <input id="img" class="control" type="url" />
+          <small class="field__error" id="tbImg"></small>
+        </div>
+        <div class="field field--full">
+          <label for="desc">Mô tả</label>
+          <textarea id="desc" class="control" rows="3"></textarea>
+          <small class="field__error" id="tbDesc"></small>
+        </div>
+        <p class="modal__msg" id="formMsg" role="alert"></p>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--line" popovertarget="productModal" popovertargetaction="hide">Hủy</button>
+          <button type="button" class="btn btn--blue" id="btnAdd" onclick="addProduct()">Thêm</button>
+          <button type="button" class="btn btn--blue" id="btnUpdate" onclick="updateProduct()" hidden>Cập nhật</button>
+        </div>
+      </form>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
     <script type="module" src="./js/main.js"></script>

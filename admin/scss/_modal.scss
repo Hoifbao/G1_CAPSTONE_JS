@@ -1,0 +1,62 @@
+@use "../../shared/scss/variables" as *;
+@use "../../shared/scss/mixins" as *;
+
+// Form thêm / cập nhật sản phẩm (popover)
+.modal {
+  margin: auto;
+  width: min(640px, 100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  border: 0;
+  border-radius: $radius;
+  background: $white;
+  color: $text;
+  box-shadow: $shadow;
+
+  &__form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 20px;
+
+    @include down($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Lỗi khi gọi API thêm / cập nhật
+  &__msg {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    color: $red;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__foot {
+    @include flex(flex-end, center, 10px);
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+
+  label {
+    font-weight: 500;
+    color: $dark;
+  }
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+
+  &__error {
+    color: $red;
+  }
+}

@@ -1,1 +1,23 @@
-// Biến dùng chung: màu, font, breakpoint
+// Biến dùng chung: màu, font, breakpoint (bảng màu theo repo BASE)
+$blue: #4a6cf7;
+$blue-dark: #3a56d4;
+$blue-soft: #eef1fe;
+$dark: #090e34;
+$text: #637381;
+$gray: #f7f8fc;
+$white: #ffffff;
+$border: #e5e9f0;
+$red: #e5484d;
+$green: #20ca66;
+$icon-gray: #d1d8e0;
+$shadow: 0 10px 40px rgba(9, 14, 52, 0.08);
+
+$font-body: "Inter", sans-serif;
+$font-title: "Outfit", "Segoe UI", sans-serif;
+
+$radius: 12px;
+$container: 1140px;
+
+$bp-lg: 1024px;
+$bp-md: 768px;
+$bp-sm: 480px;

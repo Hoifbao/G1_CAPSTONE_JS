@@ -3,14 +3,186 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cửa hàng</title>
+    <title>G1 Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <!-- Header -->
-    <!-- Main: bộ lọc loại sản phẩm, danh sách sản phẩm -->
-    <!-- Giỏ hàng -->
-    <!-- Footer -->
+    <header class="header">
+      <div class="container header__inner">
+        <a href="#home" class="logo">
+          <span class="logo__icon"><i class="fa-solid fa-mobile-screen"></i></span>
+          G1 Store
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#home" onclick="toggleMenu(false)">Trang chủ</a>
+          <a href="#products" onclick="toggleMenu(false)">Sản phẩm</a>
+          <a href="#contact" onclick="toggleMenu(false)">Liên hệ</a>
+          <a href="../admin/index.html">Quản trị</a>
+        </nav>
+        <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="Mở menu" aria-controls="nav" aria-expanded="false" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <button type="button" class="icon-btn" popovertarget="cart" aria-label="Mở giỏ hàng">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero__inner">
+          <div>
+            <h1>Điện thoại chính hãng, chọn nhanh, mua dễ</h1>
+            <p>Khám phá các dòng iPhone và Samsung đang có tại G1 Store.</p>
+            <a href="#products" class="btn btn--blue">Xem sản phẩm</a>
+          </div>
+          <img src="https://cdn-v2.didongviet.vn/files/products/2024/9/1/1/1727770266648_iphone_15_pro_max_256gb_likenew_1.png?width=750&amp;quality=75&amp;format=avif" alt="Điện thoại nổi bật" />
+        </div>
+      </section>
+
+      <section class="products" id="products">
+        <div class="container">
+          <div class="products__head">
+            <h2>Sản phẩm</h2>
+            <label for="typeFilter" class="sr-only">Lọc theo loại</label>
+            <select id="typeFilter" class="control" onchange="filterByType()">
+              <option value="">Tất cả sản phẩm</option>
+              <option value="iphone">iPhone</option>
+              <option value="samsung">Samsung</option>
+            </select>
+          </div>
+          <div class="products__list" id="productList"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart" id="cart" popover>
+      <div class="popover-head">
+        <h2>Giỏ hàng</h2>
+        <button type="button" class="icon-btn" popovertarget="cart" popovertargetaction="hide" aria-label="Đóng giỏ hàng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cart__body">
+        <table>
+          <thead>
+            <tr>
+              <th>Sản phẩm</th>
+              <th>Số lượng</th>
+              <th>Thành tiền</th>
+              <th><span class="sr-only">Xóa</span></th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+      <div class="cart__foot">
+        <div class="cart__total">
+          <span>Tổng tiền</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <button type="button" class="btn btn--blue btn--block" id="btnCheckout" onclick="checkout()">Thanh toán</button>
+      </div>
+    </aside>
+
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__about">
+            <a href="#home" class="logo">
+              <span class="logo__icon"><i class="fa-solid fa-mobile-screen"></i></span>
+              G1 Store
+            </a>
+            <p>Điện thoại chính hãng iPhone, Samsung và nhiều hãng khác. Chọn nhanh, mua dễ.</p>
+            <ul class="footer__social">
+              <li>
+                <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              </li>
+              <li>
+                <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              </li>
+              <li>
+                <a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              </li>
+              <li>
+                <a href="#contact" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer__cols">
+            <div class="footer__col">
+              <h3>Liên kết nhanh</h3>
+              <ul>
+                <li><a href="#home">Trang chủ</a></li>
+                <li>
+                  <a href="#products">Sản phẩm <span class="footer__badge">Mới</span></a>
+                </li>
+                <li><button type="button" popovertarget="cart">Giỏ hàng</button></li>
+                <li><a href="../admin/index.html">Quản trị</a></li>
+              </ul>
+            </div>
+
+            <div class="footer__col">
+              <h3>Danh mục</h3>
+              <ul>
+                <li><a href="#products" onclick="selectType('iphone')">iPhone</a></li>
+                <li><a href="#products" onclick="selectType('samsung')">Samsung</a></li>
+                <li><a href="#products" onclick="selectType('xiaomi')">Xiaomi</a></li>
+                <li><a href="#products" onclick="selectType('oppo')">OPPO</a></li>
+              </ul>
+            </div>
+
+            <div class="footer__col">
+              <h3>Hỗ trợ</h3>
+              <ul>
+                <li><a href="#contact">Hướng dẫn mua hàng</a></li>
+                <li><a href="#contact">Chính sách bảo hành</a></li>
+                <li><a href="#contact">Chính sách đổi trả</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+              </ul>
+            </div>
+
+            <div class="footer__col footer__newsletter">
+              <h3>Nhận tin mới</h3>
+              <p>Đăng ký để nhận thông tin sản phẩm mới</p>
+              <form class="footer__form" onsubmit="subscribe(event)" novalidate>
+                <label for="newsletterEmail" class="sr-only">Địa chỉ email</label>
+                <input type="email" id="newsletterEmail" placeholder="Địa chỉ email" />
+                <button type="submit" aria-label="Đăng ký nhận tin">
+                  <i class="fa-regular fa-paper-plane"></i>
+                </button>
+              </form>
+              <p class="footer__msg" id="newsletterMsg" role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <ul>
+            <li><a href="#contact">Tiếng Việt</a></li>
+            <li><a href="#contact">Chính sách bảo mật</a></li>
+            <li><a href="#contact">Hỗ trợ</a></li>
+          </ul>
+          <p>&copy; 2026 G1 Store. Capstone JS.</p>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" class="back-top" id="backTop" aria-label="Lên đầu trang" onclick="scrollToTop()">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
 
     <script src="https://cdn.jsdelivr.net/npm/axios@1/dist/axios.min.js"></script>
     <script type="module" src="./js/main.js"></script>

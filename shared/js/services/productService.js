@@ -2,23 +2,28 @@
 const BASE_URL = "https://6afc40cf892984c4494b367e.mockapi.io/api/Products";
 
 export default class ProductService {
-  getList() {
-    // TODO: GET BASE_URL
+  async getList() {
+    const res = await axios.get(BASE_URL);
+    return res.data;
   }
 
-  getById(id) {
-    // TODO: GET BASE_URL/id
+  async getById(id) {
+    const res = await axios.get(`${BASE_URL}/${id}`);
+    return res.data;
   }
 
-  add(product) {
-    // TODO: POST BASE_URL
+  async add(product) {
+    const res = await axios.post(BASE_URL, product);
+    return res.data;
   }
 
-  update(id, product) {
-    // TODO: PUT BASE_URL/id
+  async update(id, product) {
+    const res = await axios.put(`${BASE_URL}/${id}`, product);
+    return res.data;
   }
 
-  delete(id) {
-    // TODO: DELETE BASE_URL/id
+  async delete(id) {
+    const res = await axios.delete(`${BASE_URL}/${id}`);
+    return res.data;
   }
 }

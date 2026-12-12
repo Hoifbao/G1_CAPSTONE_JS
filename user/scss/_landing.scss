@@ -1,0 +1,28 @@
+@use "../../shared/scss/variables" as *;
+@use "../../shared/scss/mixins" as *;
+
+// Trang mở đầu (index.html ở thư mục gốc): chọn vào trang bán hàng hoặc trang quản trị
+.landing {
+  @include flex(center, center, 16px);
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 32px 16px;
+  background: linear-gradient(180deg, $blue-soft, $white);
+  text-align: center;
+
+  h1 {
+    font-size: 32px;
+  }
+
+  &__actions {
+    @include flex(center, center, 12px);
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  @include down($bp-sm) {
+    h1 {
+      font-size: 24px;
+    }
+  }
+}

@@ -1,1 +1,13 @@
-// Mixin dùng chung: responsive, flex...
+// Mixin dùng chung
+@mixin down($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin flex($justify: center, $align: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}

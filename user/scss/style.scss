@@ -1,2 +1,8 @@
-@use "../../shared/scss/variables" as *;
-@use "../../shared/scss/mixins" as *;
+@use "../../shared/scss/base";
+@use "header";
+@use "hero";
+@use "products";
+@use "cart";
+@use "footer";
+@use "back-top";
+@use "landing";

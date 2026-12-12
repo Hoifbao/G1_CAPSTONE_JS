@@ -1,0 +1,102 @@
+@use "../../shared/scss/variables" as *;
+@use "../../shared/scss/mixins" as *;
+
+// Giỏ hàng dạng ngăn kéo bên phải (popover, không cần JS để đóng/mở)
+.cart {
+  inset: 0 0 0 auto;
+  width: min(560px, 100%);
+  height: 100%;
+  max-height: 100%;
+  border: 0;
+  background: $white;
+  color: $text;
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    padding: 0 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 12px 6px;
+    border-bottom: 1px solid $border;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    color: $dark;
+  }
+
+  .cart__msg {
+    padding: 32px 6px;
+    text-align: center;
+  }
+
+  &__product {
+    @include flex(flex-start, center, 10px);
+
+    img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    strong {
+      display: block;
+      color: $dark;
+    }
+  }
+
+  &__foot {
+    padding: 18px 20px;
+    border-top: 1px solid $border;
+  }
+
+  &__total {
+    @include flex(space-between, center);
+    margin-bottom: 14px;
+    font-size: 18px;
+    color: $dark;
+  }
+
+  @include down($bp-sm) {
+    &__body {
+      padding: 0 10px;
+    }
+
+    &__product img {
+      display: none;
+    }
+  }
+}
+
+.qty {
+  @include flex(flex-start, center, 8px);
+
+  button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: $white;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
